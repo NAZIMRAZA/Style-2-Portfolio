@@ -49,7 +49,7 @@ body.menu-open{overflow:hidden}
 .menu-mark{position:absolute;top:38px;left:5vw;width:64px;height:64px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:22px}
 .menu-nav{position:absolute;right:7vw;top:50%;transform:translateY(-54%);text-align:right}
 .menu-nav .cap{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.menu-nav a{display:block;font-size:clamp(3rem,7.6vw,7rem);font-weight:900;font-stretch:118%;line-height:1.02;text-transform:uppercase;letter-spacing:-.015em;color:transparent;-webkit-text-stroke:1.5px rgba(244,244,242,.75);transition:color .35s;padding:2px 0}
+.menu-nav a{display:block;font-size:clamp(2.6rem,6.3vw,6rem);font-weight:900;font-stretch:118%;line-height:1.02;text-transform:uppercase;letter-spacing:-.015em;color:transparent;-webkit-text-stroke:1.5px rgba(244,244,242,.75);transition:color .35s;padding:2px 0}
 .menu-nav a:hover,.menu-nav a:focus-visible{color:#d8d8d4}
 .menu-cta{position:absolute;left:9vw;top:50%;transform:translateY(-50%)}
 .menu-contact{position:absolute;left:5vw;bottom:44px;font-size:13px;color:var(--muted);line-height:1.9}
@@ -138,6 +138,29 @@ body.menu-open{overflow:hidden}
 #rowPreview.on{opacity:1;transform:translate(-50%,-58%) rotate(-3deg) scale(1)}
 #rowPreview img{width:100%;height:100%;object-fit:cover;object-position:top}
 @media(pointer:coarse){#rowPreview{display:none}}
+.cert-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.cert-title{font-size:clamp(2.3rem,5.9vw,6.4rem);font-weight:900;font-stretch:120%;text-transform:uppercase;line-height:.98;white-space:nowrap}
+.cert-title .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.cert-seal{position:relative;width:138px;height:138px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;flex:none;margin-bottom:6px}
+.cert-seal .spin{position:absolute;inset:0;display:grid;place-items:center;animation:spin 14s linear infinite}
+.cert-seal .spin span{font-size:10.5px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;white-space:nowrap;padding-left:.4em;color:var(--muted)}
+.cert-seal b{font-size:30px;font-weight:900;font-stretch:120%}
+.cert-row{position:relative;display:grid;grid-template-columns:64px 1fr auto;gap:26px;align-items:start;padding:30px 14px;border-top:1px solid var(--hair);isolation:isolate;overflow:hidden}
+.cert-row:last-child{border-bottom:1px solid var(--hair)}
+.cert-row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.22,1,.36,1);z-index:-1}
+.cert-row:hover::before,.cert-row:focus-visible::before{transform:scaleY(1)}
+.cert-row .n{font-size:12px;letter-spacing:.2em;color:var(--muted);padding-top:10px;transition:color .3s}
+.cert-row h3{font-size:clamp(1.5rem,3.1vw,2.9rem);font-weight:900;font-stretch:118%;text-transform:uppercase;line-height:1.04;color:transparent;-webkit-text-stroke:1.3px rgba(244,244,242,.85);transition:color .35s}
+.cert-row:hover h3,.cert-row:focus-visible h3{color:#1b1b1b;-webkit-text-stroke-color:transparent}
+.cert-issuer{margin-top:10px;font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.cert-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.cert-chips span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:border-color .3s,color .3s}
+.cert-meta{text-align:right;padding-top:8px;white-space:nowrap}
+.cert-meta .d{display:block;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;transition:color .3s}
+.cert-meta .code{display:block;margin-top:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.cert-row:hover .n,.cert-row:hover .cert-issuer,.cert-row:hover .cert-meta .code{color:#5a5a56}
+.cert-row:hover .cert-meta .d{color:#1b1b1b}
+.cert-row:hover .cert-chips span{border-color:rgba(27,27,27,.45);color:#1b1b1b}
 .about{padding:18vh 6vw 10vh 10vw;display:grid;grid-template-columns:1.2fr .8fr;gap:6vw}
 .about h2{font-size:clamp(2.4rem,5vw,5rem);font-weight:900;font-stretch:120%;text-transform:uppercase;line-height:1}
 .about h2 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
@@ -184,11 +207,16 @@ footer{padding:16vh 6vw 7vh 10vw;position:relative;overflow:hidden}
 .index-sec{padding:14vh 6vw 4vh}
 .row{grid-template-columns:38px 1fr auto;gap:14px;padding:18px 2px}
 .row .c{display:none}
+.cert-title{font-size:7.2vw;white-space:normal}
+.cert-seal{display:none}
+.cert-row{grid-template-columns:38px 1fr;gap:14px;padding:24px 4px}
+.cert-meta{grid-column:2;text-align:left;padding-top:2px}
+.cert-meta .code{margin-top:4px}
 .about{grid-template-columns:1fr;padding:12vh 6vw 6vh}
 footer{padding:12vh 6vw 6vh}
 .wordmark{white-space:normal}
 .menu-nav{right:7vw;top:44%}
-.menu-nav a{font-size:14.5vw}
+.menu-nav a{font-size:11.5vw}
 .menu-cta{display:none}
 .menu-mark{left:6vw;top:24px;width:54px;height:54px}
 .menu-contact{left:6vw;bottom:34px}
@@ -212,6 +240,7 @@ html{scroll-behavior:auto}
     <a href="#recent" data-menu-link>Recent</a>
     <a href="#work" data-menu-link>Work</a>
     <a href="#early" data-menu-link>Early</a>
+    <a href="#certifications" data-menu-link>Certifications</a>
     <a href="#about" data-menu-link>About</a>
     <a href="#contact" data-menu-link>Contact</a>
   </div>
@@ -261,6 +290,58 @@ html{scroll-behavior:auto}
   <h2 class="index-head rv">Early work <span class="out">— Netlify</span></h2>
   <p class="index-note rv">22 early frontend deployments, kept last and kept honest: experiments, guides, dashboards and previous portfolios. Hover a row to preview, click to open the live site.</p>
   <div id="earlyRows"></div>
+</section>
+
+<section class="index-sec" id="certifications" data-tab="Certifications">
+  <div class="cert-head rv">
+    <h2 class="cert-title">Certifi<span class="out">cations</span></h2>
+    <div class="cert-seal" aria-hidden="true"><span class="spin"><span>SkillUP — 2025 —</span></span><b>06</b></div>
+  </div>
+  <p class="index-note rv">Six certificates of completion from Simplilearn SkillUP, newest first. Partner courses are labelled as courses on Simplilearn — these are not official Microsoft, Google Cloud or Databricks certifications.</p>
+  <div>
+    <article class="cert-row rv" tabindex="0">
+      <span class="n">01</span>
+      <div><h3>Introduction to SQL</h3>
+        <p class="cert-issuer">Simplilearn SkillUP</p>
+        <div class="cert-chips"><span>SQL</span><span>Databases</span><span>Queries</span></div></div>
+      <p class="cert-meta"><span class="d">10 Nov 2025</span><span class="code">Certificate code 9364167</span></p>
+    </article>
+    <article class="cert-row rv" tabindex="0">
+      <span class="n">02</span>
+      <div><h3>Get Started with SQL Analytics and BI on Databricks</h3>
+        <p class="cert-issuer">Databricks course on Simplilearn SkillUP</p>
+        <div class="cert-chips"><span>SQL analytics</span><span>BI</span><span>Databricks</span></div></div>
+      <p class="cert-meta"><span class="d">7 Nov 2025</span><span class="code">Certificate code 9301269</span></p>
+    </article>
+    <article class="cert-row rv" tabindex="0">
+      <span class="n">03</span>
+      <div><h3>Introduction to Generative AI Studio</h3>
+        <p class="cert-issuer">Google Cloud course on Simplilearn SkillUP</p>
+        <div class="cert-chips"><span>Generative AI</span><span>Google Cloud</span><span>AI Studio</span></div></div>
+      <p class="cert-meta"><span class="d">2 Nov 2025</span><span class="code">Certificate code 9301064</span></p>
+    </article>
+    <article class="cert-row rv" tabindex="0">
+      <span class="n">04</span>
+      <div><h3>Data Analyst 101</h3>
+        <p class="cert-issuer">Microsoft course on Simplilearn SkillUP</p>
+        <div class="cert-chips"><span>Data analysis</span><span>Analytics workflow</span></div></div>
+      <p class="cert-meta"><span class="d">31 Aug 2025</span><span class="code">Certificate code 8887478</span></p>
+    </article>
+    <article class="cert-row rv" tabindex="0">
+      <span class="n">05</span>
+      <div><h3>Introduction to MS Excel</h3>
+        <p class="cert-issuer">Microsoft course on Simplilearn SkillUP</p>
+        <div class="cert-chips"><span>Microsoft Excel</span><span>Spreadsheets</span></div></div>
+      <p class="cert-meta"><span class="d">24 Aug 2025</span><span class="code">Certificate code 8848166</span></p>
+    </article>
+    <article class="cert-row rv" tabindex="0">
+      <span class="n">06</span>
+      <div><h3>ChatGPT for Data Analytics</h3>
+        <p class="cert-issuer">Simplilearn SkillUP</p>
+        <div class="cert-chips"><span>ChatGPT</span><span>Data analytics</span><span>Prompt workflows</span></div></div>
+      <p class="cert-meta"><span class="d">14 Aug 2025</span><span class="code">Certificate code 8787036</span></p>
+    </article>
+  </div>
 </section>
 
 <section class="about" id="about" data-tab="About">
@@ -523,7 +604,7 @@ if(fine&&!reduced){
     requestAnimationFrame(loop)})();
   document.addEventListener("mouseover",function(e){
     var cta=e.target.closest(".cta");
-    var link=e.target.closest("a,button,.row,.skills span");
+    var link=e.target.closest("a,button,.row,.cert-row,.skills span");
     cursor.classList.toggle("is-merged",!!cta);
     cursor.classList.toggle("is-hover",!!link&&!cta);
   });
